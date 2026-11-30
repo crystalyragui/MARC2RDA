@@ -63,38 +63,45 @@
     <xsl:template name="getmarcRecord">
         <xsl:param name="record"/>
         <xsl:for-each select="$record/child::*">
-            <xsl:value-of select="@tag"/>
-            <xsl:text> </xsl:text>
-            <xsl:if test="@ind1 != ' '">
-                <xsl:value-of select="@ind1"/>
-            </xsl:if>
-            <xsl:if test="@ind1 = ' '">
-                <xsl:value-of select="'#'"/>
-            </xsl:if>
-            <xsl:if test="@ind2 != ' '">
-                <xsl:value-of select="@ind2"/>
-            </xsl:if>
-            <xsl:if test="@ind2 = ' '">
-                <xsl:value-of select="'#'"/>
-            </xsl:if>
-            <xsl:text> </xsl:text>
             <xsl:choose>
-                <xsl:when test="marc:subfield">
-                    <xsl:for-each select="marc:subfield">
-                        <xsl:text>$</xsl:text>
-                        <xsl:value-of select="@code"/>
-                        <xsl:text> </xsl:text>
-                        <xsl:value-of select="."/>
-                        <xsl:if test="position() != last()">
-                            <xsl:text> </xsl:text>
-                        </xsl:if>
-                    </xsl:for-each>
+                <xsl:when test="local-name()='leader'">
+                    <xsl:value-of select="'LDR '||."/>
                 </xsl:when>
                 <xsl:otherwise>
-                    <xsl:value-of select="text()"/>
+                    <xsl:value-of select="@tag"/>
+                    <xsl:text> </xsl:text>
+                    <xsl:if test="@ind1 != ' '">
+                        <xsl:value-of select="@ind1"/>
+                    </xsl:if>
+                    <xsl:if test="@ind1 = ' '">
+                        <xsl:value-of select="'#'"/>
+                    </xsl:if>
+                    <xsl:if test="@ind2 != ' '">
+                        <xsl:value-of select="@ind2"/>
+                    </xsl:if>
+                    <xsl:if test="@ind2 = ' '">
+                        <xsl:value-of select="'#'"/>
+                    </xsl:if>
+                    <xsl:text> </xsl:text>
+                    <xsl:choose>
+                        <xsl:when test="marc:subfield">
+                            <xsl:for-each select="marc:subfield">
+                                <xsl:text>$</xsl:text>
+                                <xsl:value-of select="@code"/>
+                                <xsl:text> </xsl:text>
+                                <xsl:value-of select="."/>
+                                <xsl:if test="position() != last()">
+                                    <xsl:text> </xsl:text>
+                                </xsl:if>
+                            </xsl:for-each>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <xsl:value-of select="text()"/>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <xsl:text>&#xa;</xsl:text>
                 </xsl:otherwise>
             </xsl:choose>
-            <xsl:text>&#xa;</xsl:text>
         </xsl:for-each>
     </xsl:template>
     
