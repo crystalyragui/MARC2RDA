@@ -65,7 +65,7 @@
         <xsl:for-each select="$record/child::*">
             <xsl:choose>
                 <xsl:when test="local-name()='leader'">
-                    <xsl:value-of select="'LDR '||."/>
+                    <xsl:value-of select="'LDR '||.||'&#xa;'"/>
                 </xsl:when>
                 <xsl:otherwise>
                     <xsl:value-of select="@tag"/>
